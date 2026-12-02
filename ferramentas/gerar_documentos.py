@@ -18,14 +18,8 @@ from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak,
     Preformatted,
 )
-from reportlab.pdfgen import canvas
 from docx import Document
 from docx.shared import Inches as DocInches, Pt as DocPt, RGBColor as DocRGB
-from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
-from lxml.etree import SubElement
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "documentos"
@@ -143,18 +137,18 @@ def sequence_diagram():
     return d
 
 
-def slide_box(d, x, y, w, h, title, detail, fill=PALE, border=TEAL):
+def summary_box(d, x, y, w, h, title, detail, fill=PALE, border=TEAL):
     d.add(Rect(x, y, w, h, rx=12, ry=12, fillColor=c(fill), strokeColor=c(border), strokeWidth=2))
     label(d, x + w / 2, y + h / 2 + 7, title, size=26, bold=True)
     label(d, x + w / 2, y + h / 2 - 23, detail, size=21)
 
 
-def slide_states():
+def summary_states():
     d = Drawing(1200, 370)
-    slide_box(d, 10, 210, 300, 80, "PROVISIONANDO", "Aguardando confirmação")
-    slide_box(d, 450, 210, 300, 80, "ATIVA", "Pode parar ou encerrar")
-    slide_box(d, 890, 210, 300, 80, "PARADA", "Pode iniciar ou encerrar")
-    slide_box(d, 450, 35, 300, 80, "ENCERRADA", "Estado terminal", fill="FBEDE9", border=ACCENT)
+    summary_box(d, 10, 210, 300, 80, "PROVISIONANDO", "Aguardando confirmação")
+    summary_box(d, 450, 210, 300, 80, "ATIVA", "Pode parar ou encerrar")
+    summary_box(d, 890, 210, 300, 80, "PARADA", "Pode iniciar ou encerrar")
+    summary_box(d, 450, 35, 300, 80, "ENCERRADA", "Estado terminal", fill="FBEDE9", border=ACCENT)
     arrow(d, [(310, 250), (450, 250)])
     label(d, 380, 267, "concluir", size=22, color=TEAL)
     arrow(d, [(750, 250), (890, 250)])
@@ -168,18 +162,18 @@ def slide_states():
     return d
 
 
-def slide_architecture():
+def summary_architecture():
     d = Drawing(1200, 370)
-    slide_box(d, 10, 240, 250, 85, "Main", "Menu e composição")
-    slide_box(d, 320, 240, 250, 85, "Gerenciador", "Casos de uso")
-    slide_box(d, 630, 240, 250, 85, "Instancia", "Contexto")
-    slide_box(d, 940, 240, 250, 85, "State", "Quatro estados")
+    summary_box(d, 10, 240, 250, 85, "Main", "Menu e composição")
+    summary_box(d, 320, 240, 250, 85, "Gerenciador", "Casos de uso")
+    summary_box(d, 630, 240, 250, 85, "Instancia", "Contexto")
+    summary_box(d, 940, 240, 250, 85, "State", "Quatro estados")
     arrow(d, [(260, 282), (320, 282)])
     arrow(d, [(570, 282), (630, 282)])
     arrow(d, [(880, 282), (940, 282)])
-    slide_box(d, 300, 35, 280, 95, "ProvedorNuvem", "Simulador local")
-    slide_box(d, 620, 35, 260, 95, "Barramento", "PublicadorEventos")
-    slide_box(d, 930, 35, 260, 95, "Observers", "Painel / aviso / log")
+    summary_box(d, 300, 35, 280, 95, "ProvedorNuvem", "Simulador local")
+    summary_box(d, 620, 35, 260, 95, "Barramento", "PublicadorEventos")
+    summary_box(d, 930, 35, 260, 95, "Observers", "Painel / aviso / log")
     arrow(d, [(700, 240), (700, 180), (440, 180), (440, 130)])
     arrow(d, [(790, 240), (790, 130)])
     arrow(d, [(880, 82), (930, 82)])
@@ -188,19 +182,19 @@ def slide_architecture():
     return d
 
 
-def slide_observer_flow():
+def summary_observer_flow():
     d = Drawing(1200, 370)
     for x, title, detail in [(10, "1. State", "Valida a ação"),
                              (320, "2. Provedor", "Executa a operação"),
                              (630, "3. Instancia", "Confirma o estado"),
                              (940, "4. Barramento", "Publica o evento")]:
-        slide_box(d, x, 245, 250, 85, title, detail)
+        summary_box(d, x, 245, 250, 85, title, detail)
     for x in [260, 570, 880]:
         arrow(d, [(x, 287), (x + 60, 287)])
     for x, title, detail in [(140, "Painel", "Atualiza a situação"),
                              (530, "Aviso local", "Informa a mudança"),
                              (920, "Auditoria", "Guarda o histórico")]:
-        slide_box(d, x, 35, 270, 95, title, detail)
+        summary_box(d, x, 35, 270, 95, title, detail)
         center = x + 135
         arrow(d, [(1065, 245), (1065, 185), (center, 185), (center, 130)])
     label(d, 600, 202, "Mesmo evento imutável para os três consumidores", size=22, color=TEAL)
@@ -208,8 +202,8 @@ def slide_observer_flow():
 
 
 DRAWINGS = {"estados": state_diagram(), "arquitetura": architecture_diagram(),
-            "sequencia": sequence_diagram(), "estados_slides": slide_states(),
-            "arquitetura_slides": slide_architecture(), "observer_slides": slide_observer_flow()}
+            "sequencia": sequence_diagram(), "estados_resumo": summary_states(),
+            "arquitetura_resumo": summary_architecture(), "observer_fluxo": summary_observer_flow()}
 for filename, drawing in DRAWINGS.items():
     renderSVG.drawToFile(drawing, str(DIAGRAMS / f"{filename}.svg"))
     pdf = renderPDF.drawToString(drawing)
@@ -233,7 +227,7 @@ def diagram(name): return ("diagram", name)
 
 
 page("01 / Leitura dos materiais e recorte do projeto",
-     p("Os dois PDFs tratam de padrões de projeto, SOLID e Clean Code em Java. Eles fornecem a base conceitual desta proposta. Conforme informado pelo aluno, o professor publicou os materiais como conteúdo da aula de 19/10, sem enunciado adicional. Não foram informados rubrica, formato obrigatório, prazo ou requisito de implantação na nuvem."),
+     p("Os dois PDFs tratam de padrões de projeto, SOLID e Clean Code em Java e fornecem a base conceitual desta proposta. Conforme informado pelo aluno, o professor publicou os materiais como conteúdo da aula de 19/10 e esclareceu posteriormente que o trabalho será entregue pelo Teams, sem slides. Não foram informados rubrica detalhada, prazo ou requisito de implantação na nuvem."),
      table(["Material fornecido", "Conteúdo considerado"], [
          ["5-Aula_PadroesProjeto_SOLID_CleanCode.pptx (3).pdf — 97 páginas", "Padrões e seus custos: pp. 6–24; Observer: pp. 27–32; State: pp. 33–38; SOLID: pp. 49–64; Clean Code: pp. 66–77."],
          ["5.2-Observer_State_Juntos_Jogo_Java.pptx (1).pdf — 12 páginas", "Integração State + Observer: pp. 2–5; contratos e implementação: pp. 6–8; execução e sequência: pp. 9–11; critérios de aplicação: p. 12."],
@@ -388,22 +382,25 @@ page("10 / Relação com Oracle Cloud e limites",
      p("ProvedorNuvem promete conclusão quando retorna normalmente. Um adaptador real não deve retornar sucesso apenas porque a OCI aceitou a solicitação. O contrato ou o modelo de estados deve evoluir se a execução passar a ser assíncrona."),
      p("Não foi estimado custo de hospedagem: não há implantação nesta entrega, e preços e condições dependem da configuração contratada."))
 
-page("11 / Roteiro sugerido para a apresentação",
-     p("Duração sugerida: 8 a 10 minutos, incluindo a demonstração. A divisão abaixo é uma sugestão de apresentação e não registra autoria de tarefas já realizadas. Os slides editáveis contêm notas para orientar a fala."),
-     table(["Momento", "Fala e evidência a mostrar"], [
-         ["Abertura — 45 s", "Apresentar Grupo 06 e o tema. Explicar que o escopo é uma proposta acadêmica baseada nos conceitos dos dois PDFs da aula."],
-         ["Problema — 45 s", "Mostrar como uma classe única acumularia estados, painel, avisos e histórico. Situar o operador de máquinas virtuais."],
-         ["State — 1 min", "Usar o diagrama para explicar operações distintas por fase. Mostrar uma ação bloqueada e identificar Instancia como contexto."],
-         ["Observer — 1 min", "Explicar que uma transição produz um fato e três consumidores reagem. Identificar Subject, contrato e observadores concretos."],
-         ["SOLID e código — 1 min 30 s", "Destacar SRP e DIP no trecho central. Explicar a extensão com um novo observer e o contrato previsto para ações inválidas."],
-         ["Demonstração — 2 min", "Executar executar.bat -Modo Demo. Mostrar bloqueio inicial, sucesso, falha preservando PARADA, nova tentativa e histórico."],
-         ["Testes e limites — 1 min", "Mostrar a evidência dos 18 testes. Distinguir simulação local de uma futura integração OCI."],
-         ["Fechamento — 30 s", "Retomar o resultado: State organiza o comportamento por fase e Observer distribui a mudança para módulos independentes."],
+page("11 / Organização da entrega pelo Teams",
+     p("Conforme a orientação do professor informada pela equipe, a entrega do trabalho será realizada pelo Teams, sem slides. Esta seção organiza os arquivos para envio e a conferência do material. O relatório e o projeto executável documentam a solução e permitem verificar o comportamento sem uma apresentação oral."),
+     h("Arquivos para organizar o envio"),
+     table(["Arquivo", "Finalidade"], [
+         ["Projeto_Cloud_Oracle_Grupo_06.pdf", "Relatório principal: contexto, análise dos PDFs, requisitos, arquitetura, padrões, SOLID, Clean Code, testes e referências."],
+         ["ZIP do projeto", "Código-fonte, aplicação compilada, README com instruções, evidências, relatório editável e diagramas."],
      ]),
-     h("Perguntas prováveis"),
-     p("Por que usar os dois padrões? Porque as permissões mudam por fase e vários interessados reagem à mesma transição. Por que não usar só um enum? Um enum indicaria o nome; os States organizam também as decisões de comportamento."),
-     p("O que acontece se um consumidor falhar? A transição confirmada permanece, a falha é registrada e os demais consumidores continuam. E se a nuvem falhar? Neste simulador, o estado não muda e nenhum evento de sucesso é publicado."),
-     p("O projeto usa Oracle de verdade? Usa o contexto de instâncias Oracle como domínio, mas executa operações locais simuladas. O acesso à OCI exigiria o adaptador e as decisões de integração descritas na seção anterior."))
+     p("O uso de PDF e ZIP é uma sugestão de organização da equipe. Não foram informados outros formatos obrigatórios, prazo ou limite de tamanho para o envio. O arquivo Word permanece disponível para ajustes no texto antes da entrega."),
+     h("Conferência do conteúdo"),
+     table(["Item", "Evidência disponível"], [
+         ["Identificação", "Grupo 06, Naiara Pazzola e Vinícius Trigueiro Ribau Fernandes constam na capa, no README e no cadastro."],
+         ["Fundamentação", "Análise dos dois materiais da aula e adaptação dos conceitos ao domínio Cloud-Oracle."],
+         ["Implementação", "State e Observer integrados em Java 17, com responsabilidades e contratos explícitos."],
+         ["Validação", "18 testes aprovados; saídas reais em evidencias/; demonstração automática com sucesso, bloqueio e falha simulada."],
+         ["Execução", "README descreve requisitos e comandos; executar.bat -Modo Demo executa o cenário completo."],
+     ]),
+     h("Como verificar o projeto recebido"),
+     p("Extrair o ZIP, abrir o README e consultar os requisitos de Java. Na pasta do projeto, executar executar.bat -Modo Demo para acompanhar o ciclo de vida, os bloqueios e as reações dos observadores. Executar executar.bat -Modo Testes para repetir a suíte. O JAR também pode ser iniciado diretamente com Java 17 ou superior."),
+     p("O programa é uma simulação local: não exige conta Oracle, credenciais ou implantação na nuvem. Os registros de auditoria e as demais informações da sessão permanecem na memória e são perdidos ao sair."))
 
 page("12 / Cadastro da equipe e referências",
      table(["Campo do cadastro", "Preenchimento proposto"], [
@@ -566,181 +563,6 @@ section.footer.paragraphs[0].text = "Cloud-Oracle • Grupo 06 • Proposta acad
 word.save(OUT / "Projeto_Cloud_Oracle_Grupo_06.docx")
 
 
-SLIDES = [
-    dict(kicker="GRUPO 06 · ARQUITETURA DE SISTEMAS E CLOUD", title="CLOUD-ORACLE",
-         subtitle="Máquinas virtuais, estados bem definidos\ne reações independentes.",
-         bullets=["State + Observer", "Java 17 · SOLID · Clean Code", "Naiara Pazzola", "Vinícius Trigueiro Ribau Fernandes"],
-         note="Apresentar a equipe e o tema. Explicar que o professor forneceu os dois PDFs sem um enunciado adicional. O recorte de gerenciamento de máquinas virtuais é uma proposta acadêmica baseada nos conceitos da aula. Duração sugerida da defesa completa: 8 a 10 minutos; esse tempo não é uma exigência informada pelo professor."),
-    dict(kicker="01 / CONTEXTO", title="Uma operação pode gerar várias mudanças",
-         subtitle="O operador precisa de regras claras e visibilidade.",
-         bullets=["Cadastrar e consultar máquinas da sessão.", "Iniciar, parar e encerrar apenas nas fases permitidas.", "Atualizar painel, aviso e histórico após uma transição.", "Evitar uma classe que concentre todas essas tarefas."],
-         callout="Recorte proposto: simulação local do domínio de instâncias Oracle.",
-         note="Contextualizar o operador acadêmico. Uma classe única tenderia a misturar validação, operação, tela, mensagens e histórico. O tema Oracle orienta o domínio, mas não há uso de conta ou recursos remotos."),
-    dict(kicker="02 / BASE DA AULA", title="Do jogo Java para o ciclo de vida da nuvem",
-         subtitle="A mesma intenção dos padrões em outro domínio.",
-         bullets=["Jogador → Instancia.", "Normal / Fortalecido / Derrotado → fases da máquina.", "Ação de ataque → operações iniciar, parar e encerrar.", "HUD / som / conquista → painel, aviso e auditoria."],
-         callout="State decide o comportamento. Observer distribui a mudança.",
-         note="Citar os dois PDFs. No exemplo do jogo, estado controla o ataque e observers reagem. O projeto adapta essa divisão de responsabilidades sem copiar o domínio de combate. A análise detalhada, com páginas físicas, está no relatório."),
-    dict(kicker="03 / STATE", title="Cada fase define as ações permitidas",
-         subtitle="Instancia delega a decisão ao EstadoInstancia atual.", diagram="estados_slides",
-         note="Seguir o diagrama: cadastro começa em PROVISIONANDO. Confirmar leva a ATIVA; parar leva a PARADA; iniciar retorna a ATIVA. ATIVA e PARADA podem encerrar. ENCERRADA é terminal. Ações não desenhadas são bloqueadas antes de chamar o provedor. As regras são didáticas e não representam todo o ciclo OCI."),
-    dict(kicker="04 / ARQUITETURA", title="Responsabilidades conectadas por contratos",
-         subtitle="A composição fica em Main; as regras ficam no domínio.", diagram="arquitetura_slides",
-         note="Identificar Main, GerenciadorInstancias, Instancia e os States. Apontar ProvedorNuvem e PublicadorEventos como contratos. Main escolhe as implementações. Gerenciador armazena registros em memória para manter o protótipo simples. Não há SDK Oracle dentro do domínio."),
-    dict(kicker="05 / OBSERVER", title="Uma transição confirmada, três reações",
-         subtitle="Painel · notificação local · auditoria da sessão.", diagram="observer_slides",
-         note="Descrever a ordem: validar no State, executar provedor, confirmar estado, publicar evento, distribuir aos observers. O evento é imutável e inclui IDs, ação, estados e instante UTC. O cadastro não é uma transição. A auditoria guarda o evento, mesmo sem imprimir uma linha imediata no console."),
-    dict(kicker="06 / CONFIABILIDADE", title="O ponto da falha determina a reação",
-         subtitle="As regras de erro fazem parte da arquitetura.",
-         bullets=["Ação inválida: bloqueia antes de qualquer operação.", "Provedor falha: mantém estado e não publica sucesso.", "Observer falha: registra o erro e continua com os demais.", "Sem retry automático; novas tentativas do operador são manuais."],
-         callout="Evento e instância têm IDs para permitir rastreamento.",
-         note="Mostrar a diferença entre uma operação principal que falha e uma reação que falha depois do sucesso. O protótipo opta por não desfazer uma transição confirmada. Para auditoria obrigatória em produção seria necessária persistência e entrega confiável. Os testes forçam duas falhas de consumidor para verificar esse comportamento."),
-    dict(kicker="07 / SOLID", title="Princípios com evidência no código",
-         subtitle="As decisões reduzem o impacto das mudanças.",
-         bullets=["SRP: estado, provedor e reações têm papéis separados.", "OCP: novo observer entra por implementação e inscrição.", "LSP: estados e provedores respeitam contratos explícitos.", "ISP: interfaces pequenas para cada responsabilidade.", "DIP: provedor, publicação e relógio são injetados."],
-         note="Explicar que OCP não significa que nenhuma linha possa mudar: adicionar um State pode alterar predecessores. LSP permite ações inválidas porque o contrato já prevê rejeição; um provedor não pode retornar sucesso antes da conclusão prometida. A ligação concreta é feita em Main, sem framework de injeção."),
-    dict(kicker="08 / CLEAN CODE", title="O fluxo central revela a intenção",
-         subtitle="Validar → executar → confirmar → publicar.",
-         code="EstadoInstancia destino = estado.proximo(acao);\nprovedor.executar(id, acao);\nString anterior = estado.nome();\nestado = destino;\neventos.publicar(new EventoTransicao(\n    UUID.randomUUID(), id, nome, acao,\n    anterior, estado.nome(), relogio.instant()));",
-         callout="Trecho de Instancia.executar; métodos coesos e sem regra de status no menu.",
-         note="Apontar a linha que delega ao State, a chamada do provedor e o evento depois do estado confirmado. O método completo também valida ação nula. Mostrar que não há chamadas diretas do domínio para painel, aviso e auditoria. Records e cópias imutáveis protegem dados expostos."),
-    dict(kicker="09 / DEMONSTRAÇÃO", title="Um ciclo completo, incluindo uma falha",
-         subtitle="Executar: .\\executar.bat -Modo Demo",
-         bullets=["Bloquear início antes da confirmação do provisionamento.", "Confirmar, parar e observar as reações automáticas.", "Simular falha ao iniciar: a máquina continua PARADA.", "Tentar novamente, encerrar e bloquear novo início.", "Consultar as quatro transições confirmadas no histórico."],
-         note="Executar a demonstração e acompanhar o console. O aviso local não envia e-mail. Mostrar o estado preservado após erro e os quatro registros da auditoria. Se o terminal não estiver aberto na pasta do projeto, navegar antes. O script encontra o JDK portátil nesta máquina; em outra máquina, exige JDK 17 ou superior."),
-    dict(kicker="10 / VERIFICAÇÃO", title="18 testes aprovados. Zero falhas.",
-         subtitle="Compilação com Java 17, avisos tratados como erro.",
-         bullets=["Matriz completa com 16 combinações de estado e ação.", "Operações inválidas sem efeitos externos.", "Falha de provedor e isolamento de falhas dos observers.", "Inscrição, remoção e proteção das coleções.", "Ciclo automático e fluxo de menu verificados."],
-         callout="Evidências reais disponíveis na pasta evidencias/.",
-         note="Mostrar testes.txt e, se houver tempo, executar -Modo Testes. Os avisos de falha de observer são intencionais e fazem parte dos testes; não são falhas da suíte. A suíte executável usa apenas Java e gera saída não zero se uma verificação falhar. Nenhum teste usa uma conta Oracle."),
-    dict(kicker="11 / LIMITES E EVOLUÇÃO", title="Um protótipo demonstrável e um próximo passo claro",
-         subtitle="O domínio está organizado para evoluir com decisões explícitas.",
-         bullets=["Hoje: console, simulação síncrona e dados em memória.", "Próximo passo: Adapter OCI com confirmação remota.", "Depois: persistência, autorização e entrega confiável de eventos.", "Entrega: código, demonstração, testes e documentação."],
-         callout="State organiza o comportamento. Observer comunica a mudança.",
-         note="Concluir reforçando a separação de responsabilidades. Não há implantação, cobrança, SDK ou credenciais nesta entrega. Uma chamada real assíncrona exige adaptar o contrato e incluir estados intermediários/reconciliação; não basta substituir uma impressão por HTTP. Referências: os dois PDFs fornecidos e documentação Oracle oficial de instâncias, início, parada e encerramento, listada no relatório."),
-    dict(kicker="12 / REFERÊNCIAS", title="Materiais que fundamentam a proposta",
-         subtitle="Conceitos da aula e contexto técnico oficial.",
-         bullets=["PDF: Padrões de Projeto, SOLID e Clean Code — 97 páginas.", "PDF: Observer + State em um jogo Java — 12 páginas.", "Oracle: Working with Instances; Starting; Stopping; Terminating an Instance.", "Links e mapeamento de páginas estão no relatório técnico."],
-         callout="Documentação Oracle consultada em 02 de dezembro de 2026.",
-         note="Referências completas: https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/instances.htm ; https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/restartinginstance-start-instance.htm ; https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/restartinginstance-stop-instance.htm ; https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm . As fontes Oracle sustentam o contexto do domínio; o ciclo simplificado é decisão do projeto."),
-]
-
-
-prs = Presentation()
-prs.slide_width = Inches(13.3333)
-prs.slide_height = Inches(7.5)
-prs.core_properties.title = "Cloud-Oracle — Grupo 06"
-prs.core_properties.author = "Naiara Pazzola; Vinícius Trigueiro Ribau Fernandes"
-
-
-def ppt_rect(slide, x, y, w, h, color):
-    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
-    s.fill.solid()
-    s.fill.fore_color.rgb = RGBColor.from_string(color)
-    s.line.fill.background()
-    SubElement(s._element.spPr, "{http://schemas.openxmlformats.org/drawingml/2006/main}effectLst")
-    return s
-
-
-def ppt_text(slide, text, x, y, w, h, size=24, color=INK, bold=False, font="Arial"):
-    shape = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = shape.text_frame
-    tf.word_wrap = True
-    tf.margin_left = tf.margin_right = 0
-    tf.margin_top = tf.margin_bottom = 0
-    for i, line in enumerate(text.split("\n")):
-        paragraph = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        paragraph.text = line
-        paragraph.font.name = font
-        paragraph.font.size = Pt(size)
-        paragraph.font.bold = bold
-        paragraph.font.color.rgb = RGBColor.from_string(color)
-        paragraph.space_after = Pt(8)
-    return shape
-
-
-slides_pdf = canvas.Canvas(str(OUT / "Apresentacao_Cloud_Oracle_Grupo_06.pdf"), pagesize=(960, 540))
-slides_pdf.setTitle("Cloud-Oracle — Apresentação do Grupo 06")
-slides_pdf.setAuthor(MEMBERS)
-
-
-def pdf_text(text, x, y, w, size=24, color=INK, bold=False, font=None):
-    style = ParagraphStyle("Slide", fontName=font or ("ArialBold" if bold else "Arial"),
-                           fontSize=size, leading=size * 1.28, textColor=c(color))
-    par = Paragraph(escape(text).replace("\n", "<br/>"), style)
-    _, height = par.wrap(w, 500)
-    par.drawOn(slides_pdf, x, 540 - y - height)
-    return height
-
-
-for index, spec in enumerate(SLIDES):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    cover = index == 0
-    background = NAVY if cover else WHITE
-    slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = RGBColor.from_string(background)
-    slides_pdf.setFillColor(c(background))
-    slides_pdf.rect(0, 0, 960, 540, fill=1, stroke=0)
-    ppt_rect(slide, 0, 0, 13.3333, .1, ACCENT)
-    slides_pdf.setFillColor(c(ACCENT))
-    slides_pdf.rect(0, 533, 960, 7, fill=1, stroke=0)
-    fore = WHITE if cover else NAVY
-    ppt_text(slide, spec["kicker"], .65, .42, 12, .35, 12, "F1A595" if cover else TEAL, True)
-    pdf_text(spec["kicker"], 47, 30, 865, 10, "F1A595" if cover else TEAL, True)
-    ppt_text(slide, spec["title"], .65, .95, 12.1, .95, 43 if cover else 30, fore, True)
-    pdf_text(spec["title"], 47, 70, 868, 35 if cover else 25, fore, True)
-    ppt_text(slide, spec["subtitle"], .65, 1.85, 12, .82, 25 if cover else 19, "D1E1E8" if cover else MUTED)
-    pdf_text(spec["subtitle"], 47, 136, 860, 20 if cover else 16, "D1E1E8" if cover else MUTED)
-    if "diagram" in spec:
-        drawing = DRAWINGS[spec["diagram"]]
-        max_w, max_h = 11.95, 3.9
-        scale = min(max_w / drawing.width, max_h / drawing.height)
-        iw, ih = drawing.width * scale, drawing.height * scale
-        left = (13.3333 - iw) / 2
-        slide.shapes.add_picture(str(DIAGRAMS / (spec["diagram"] + ".png")), Inches(left), Inches(2.57),
-                                 width=Inches(iw), height=Inches(ih))
-        pdf_scale = min(860 / drawing.width, 280 / drawing.height)
-        slides_pdf.saveState()
-        slides_pdf.translate((960 - drawing.width * pdf_scale) / 2, 68)
-        slides_pdf.scale(pdf_scale, pdf_scale)
-        renderPDF.draw(drawing, slides_pdf, 0, 0)
-        slides_pdf.restoreState()
-    elif "code" in spec:
-        ppt_rect(slide, .65, 2.7, 12, 3.35, PALE)
-        ppt_text(slide, spec["code"], .95, 2.95, 11.4, 2.9, 19, INK, font="Consolas")
-        slides_pdf.setFillColor(c(PALE))
-        slides_pdf.rect(47, 104, 865, 231, fill=1, stroke=0)
-        slides_pdf.setFillColor(c(INK))
-        slides_pdf.setFont("Mono", 15)
-        for line_number, line in enumerate(spec["code"].splitlines()):
-            slides_pdf.drawString(68, 308 - line_number * 25, line)
-    else:
-        bullets = spec["bullets"]
-        for i, text in enumerate(bullets):
-            y = 3.1 + i * .62 if cover else 2.9 + i * .61
-            ppt_rect(slide, .69, y + .12, .08, .08, "F1A595" if cover else ACCENT)
-            ppt_text(slide, text, .98, y, 11.6, .55, 21 if cover else 21,
-                     WHITE if cover else INK)
-            pdf_y = y * 72
-            slides_pdf.setFillColor(c("F1A595" if cover else ACCENT))
-            slides_pdf.rect(50, 540 - pdf_y - 14, 5, 5, fill=1, stroke=0)
-            pdf_text(text, 71, pdf_y, 830, 17, WHITE if cover else INK)
-    if "callout" in spec:
-        ppt_rect(slide, .65, 6.35, 12, .48, PALE)
-        ppt_text(slide, spec["callout"], .85, 6.43, 11.6, .3, 13, TEAL, True)
-        slides_pdf.setFillColor(c(PALE))
-        slides_pdf.rect(47, 48, 865, 35, fill=1, stroke=0)
-        pdf_text(spec["callout"], 61, 465, 835, 11, TEAL, True)
-    ppt_text(slide, "CLOUD-ORACLE · GRUPO 06 · PROPOSTA ACADÊMICA", .65, 7.08, 11, .2, 9,
-             "D1E1E8" if cover else MUTED)
-    ppt_text(slide, f"{index + 1:02d}", 12.1, 7.08, .55, .2, 10, "D1E1E8" if cover else MUTED)
-    pdf_text("CLOUD-ORACLE · GRUPO 06 · PROPOSTA ACADÊMICA", 47, 510, 820, 8,
-             "D1E1E8" if cover else MUTED)
-    pdf_text(f"{index + 1:02d}", 880, 510, 40, 9, "D1E1E8" if cover else MUTED)
-    slide.notes_slide.notes_text_frame.text = spec["note"]
-    slides_pdf.showPage()
-slides_pdf.save()
-prs.save(OUT / "Apresentacao_Cloud_Oracle_Grupo_06.pptx")
 
 (OUT / "cadastro_grupo_06.csv").write_text(
     "Grupo;Participante 1;Participante 2;Área de negócio sugerida;Tema / Sistema;Observação\n"
@@ -751,4 +573,4 @@ prs.save(OUT / "Apresentacao_Cloud_Oracle_Grupo_06.pptx")
 for path in sorted(OUT.glob("*.pdf")):
     with pymupdf.open(path) as document:
         print(path.name, "—", document.page_count, "páginas")
-print("DOCX, PPTX, PDF, diagramas e cadastro gerados em", OUT)
+print("Relatório PDF/DOCX, diagramas e cadastro gerados em", OUT)

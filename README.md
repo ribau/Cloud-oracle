@@ -6,20 +6,19 @@ Tema: Cloud-Oracle — gerenciamento acadêmico de máquinas virtuais
 
 Protótipo acadêmico em Java que demonstra **State e Observer trabalhando juntos** no gerenciamento do ciclo de vida de máquinas virtuais. O operador cadastra máquinas, solicita operações e acompanha as mudanças no painel, nos avisos locais e no histórico de auditoria. O escopo foi proposto a partir do tema e dos conceitos dos dois PDFs da aula.
 
-![Arquitetura do projeto](documentos/diagramas/arquitetura_slides.png)
+![Arquitetura do projeto](documentos/diagramas/arquitetura_resumo.png)
 
-## Apresentação do trabalho
+## Entrega pelo Teams
 
-- [Slides editáveis em PowerPoint — 13 slides com notas de fala](documentos/Apresentacao_Cloud_Oracle_Grupo_06.pptx)
-- [Slides em PDF](documentos/Apresentacao_Cloud_Oracle_Grupo_06.pdf)
 - [Relatório técnico em PDF — 13 páginas](documentos/Projeto_Cloud_Oracle_Grupo_06.pdf)
 - [Relatório editável em Word](documentos/Projeto_Cloud_Oracle_Grupo_06.docx)
+- [Baixar o projeto completo em ZIP](https://github.com/ribau/Cloud-oracle/archive/refs/heads/main.zip)
 
-Os PDFs fornecidos pelo professor não especificam duração, quantidade de slides ou formato obrigatório de apresentação. O roteiro de **8 a 10 minutos** do relatório é uma sugestão para organizar a fala e a demonstração.
+Conforme a orientação do professor informada pela equipe, o trabalho será entregue pelo **Teams, sem slides**. O relatório reúne a análise dos materiais, a solução, os diagramas, as decisões de projeto e as evidências dos testes.
 
-Uma sequência útil é apresentar o problema, explicar State e Observer nos diagramas, mostrar o trecho central do código, executar o cenário automático e finalizar com os testes e as possibilidades de evolução.
+Para organizar o envio, utilize o PDF do relatório e o ZIP do projeto. Essa é uma sugestão de empacotamento; não foram informados outros formatos obrigatórios, prazo ou limite de tamanho. O ZIP inclui o código-fonte, o JAR, as instruções de execução e os demais arquivos do repositório.
 
-### Demonstração para apresentar em sala
+### Cenário para verificar o funcionamento
 
 Execute `executar.bat -Modo Demo` e acompanhe o cenário:
 
@@ -38,8 +37,6 @@ Execute `executar.bat -Modo Demo` e acompanhe o cenário:
 
 - `documentos/Projeto_Cloud_Oracle_Grupo_06.pdf`: relatório com análise dos PDFs, requisitos, arquitetura, diagramas, SOLID, Clean Code, testes e referências.
 - `documentos/Projeto_Cloud_Oracle_Grupo_06.docx`: versão editável do relatório.
-- `documentos/Apresentacao_Cloud_Oracle_Grupo_06.pptx`: slides editáveis, com notas de apresentação.
-- `documentos/Apresentacao_Cloud_Oracle_Grupo_06.pdf`: versão dos slides em PDF.
 - `documentos/diagramas/`: diagramas em SVG e PNG.
 - `src/`: implementação e testes em Java 17, sem bibliotecas externas.
 - `build/cloud-oracle.jar`: aplicação compilada.
@@ -88,7 +85,7 @@ No menu, cadastre uma máquina, liste os registros e copie seu ID completo para 
 
 ## Estados e operações
 
-![Diagrama de estados](documentos/diagramas/estados_slides.png)
+![Diagrama de estados](documentos/diagramas/estados_resumo.png)
 
 | Estado atual | Concluir provisionamento | Iniciar | Parar | Encerrar |
 |---|---|---|---|---|
@@ -101,7 +98,7 @@ O cadastro local começa em `PROVISIONANDO` e não gera evento de transição. A
 
 ## Onde estão os padrões
 
-![Fluxo de publicação e observadores](documentos/diagramas/observer_slides.png)
+![Fluxo de publicação e observadores](documentos/diagramas/observer_fluxo.png)
 
 - **State:** `EstadoInstancia`, `ProvisionandoState`, `AtivaState`, `ParadaState`, `EncerradaState`. A classe `Instancia` delega a decisão ao estado atual. Não há setter público para forçar uma transição.
 - **Observer:** `BarramentoEventos` distribui um `EventoTransicao` a `PainelObserver`, `NotificacaoObserver` e `AuditoriaObserver`. A instância depende do contrato `PublicadorEventos`.
@@ -147,7 +144,7 @@ Os avisos de falha de observer durante a suíte são provocados intencionalmente
 │   │   ├── infraestrutura/
 │   │   └── observador/
 │   └── test/java/br/edu/cloudoracle/TestesCloudOracle.java
-├── documentos/                 # Relatório, slides, cadastro e diagramas
+├── documentos/                 # Relatório, cadastro e diagramas
 ├── materiais/                  # Os dois PDFs fornecidos na aula
 ├── evidencias/                 # Saídas reais das verificações
 └── ferramentas/                # Fonte de geração da documentação
@@ -155,7 +152,7 @@ Os avisos de falha de observer durante a suíte são provocados intencionalmente
 
 ## Regenerar a documentação
 
-As versões editáveis podem ser alteradas diretamente no Word e no PowerPoint. Para regenerar os documentos a partir da fonte única em Python:
+A versão editável do relatório pode ser alterada diretamente no Word. Para regenerar o relatório, os diagramas e o cadastro a partir da fonte única em Python:
 
 ```text
 python -m pip install -r ferramentas/requirements.txt

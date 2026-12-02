@@ -1,9 +1,10 @@
 {
+  "modalidade_entrega": "Teams",
   "relatorio_paginas": 13,
-  "apresentacao_slides": 13,
-  "apresentacao_pdf_paginas": 13,
-  "pptx_renderizado_e_revisado": true,
   "docx_aberto_e_convertido_para_verificacao": true,
+  "docx_renderizado_paginas": 13,
+  "roteiro_de_envio_no_relatorio": true,
+  "links_locais_readme_validos": 11,
   "fontes_java_principais": 21,
   "testes_aprovados": 18,
   "falhas": 0
