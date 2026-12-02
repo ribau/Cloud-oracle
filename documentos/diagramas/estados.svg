@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="900" height="430" preserveAspectRatio="xMinYMin meet" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="900" height="430"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-430)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="20" y="240" width="235" height="90" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.8; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="65.24169921875" y="292.0" style="font-family: ArialBold; font-size: 17px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,584) scale(1,-1)">PROVISIONANDO</text>
+			<text x="67.04833984375" y="268.0" style="font-family: Arial; font-size: 15px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,536) scale(1,-1)">Cadastro local criado</text>
+			<rect x="335" y="240" width="230" height="90" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.8; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="424.5" y="292.0" style="font-family: ArialBold; font-size: 17px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,584) scale(1,-1)">ATIVA</text>
+			<text x="372.454833984375" y="268.0" style="font-family: Arial; font-size: 15px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,536) scale(1,-1)">Pode parar ou encerrar</text>
+			<rect x="645" y="240" width="235" height="90" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.8; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="726.138427734375" y="292.0" style="font-family: ArialBold; font-size: 17px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,584) scale(1,-1)">PARADA</text>
+			<text x="682.874755859375" y="268.0" style="font-family: Arial; font-size: 15px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,536) scale(1,-1)">Pode iniciar ou encerrar</text>
+			<rect x="335" y="65" width="230" height="90" rx="12" ry="12" style="stroke: rgb(78%,27%,20%); stroke-linecap: butt; stroke-width: 1.8; fill: rgb(98%,92%,91%); fill-rule: evenodd;"/>
+			<text x="395.692138671875" y="117.0" style="font-family: ArialBold; font-size: 17px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,234) scale(1,-1)">ENCERRADA</text>
+			<text x="365.775146484375" y="93.0" style="font-family: Arial; font-size: 15px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,186) scale(1,-1)">Nenhuma nova operação</text>
+			<polyline points="255 285, 335 285" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="335 285, 324.8683 289.2836, 324.8683 280.7164" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="269.156494140625" y="300" style="font-family: Arial; font-size: 15px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,600) scale(1,-1)">concluir</text>
+			<polyline points="565 285, 645 285" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="645 285, 634.8683 289.2836, 634.8683 280.7164" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="587.491455078125" y="300" style="font-family: Arial; font-size: 15px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,600) scale(1,-1)">parar</text>
+			<polyline points="760 330, 760 385, 450 385, 450 330" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="450 330, 454.2836 340.1317, 445.7164 340.1317" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="585.411376953125" y="395" style="font-family: Arial; font-size: 15px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,790) scale(1,-1)">iniciar</text>
+			<polyline points="450 240, 450 155" style="stroke: rgb(78%,27%,20%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="450 155, 454.2836 165.1317, 445.7164 165.1317" style="stroke: rgb(78%,27%,20%); stroke-linecap: butt; stroke-width: 1; fill: rgb(78%,27%,20%); fill-rule: evenodd;"/>
+			<text x="477.07275390625" y="195" style="font-family: Arial; font-size: 15px;fill: rgb(78%,27%,20%); stroke:none;" transform="translate(0,390) scale(1,-1)">encerrar</text>
+			<polyline points="760 240, 760 110, 565 110" style="stroke: rgb(78%,27%,20%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="565 110, 575.1317 105.7164, 575.1317 114.2836" style="stroke: rgb(78%,27%,20%); stroke-linecap: butt; stroke-width: 1; fill: rgb(78%,27%,20%); fill-rule: evenodd;"/>
+			<text x="667.07275390625" y="130" style="font-family: Arial; font-size: 15px;fill: rgb(78%,27%,20%); stroke:none;" transform="translate(0,260) scale(1,-1)">encerrar</text>
+			<text x="191.781005859375" y="20" style="font-family: Arial; font-size: 15px;fill: rgb(34%,41%,47%); stroke:none;" transform="translate(0,40) scale(1,-1)">Transições didáticas do projeto • operações não desenhadas são bloqueadas</text>
+		</g>
+	</g>
+</svg>

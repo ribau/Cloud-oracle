@@ -1,0 +1,15 @@
+{
+  "testes": {
+    "exit_code": 0,
+    "comando": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Cloud-Oracle\\executar.ps1 -Modo Testes"
+  },
+  "demonstracao": {
+    "exit_code": 0,
+    "comando": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File Cloud-Oracle\\executar.ps1 -Modo Demo"
+  },
+  "menu": {
+    "exit_code": 0,
+    "comando": ".tools\\jdk-17.0.21.1+2\\bin\\java.exe -jar Cloud-Oracle\\build\\cloud-oracle.jar"
+  },
+  "executado_em": "2026-12-02T15:37:36.538283-03:00"
+}

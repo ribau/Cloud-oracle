@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="370" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 370" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="370"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-370)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="10" y="245" width="250" height="85" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="88.75732421875" y="294.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,589) scale(1,-1)">1. State</text>
+			<text x="71.369384765625" y="264.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,529) scale(1,-1)">Valida a ação</text>
+			<rect x="320" y="245" width="250" height="85" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="373.474609375" y="294.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,589) scale(1,-1)">2. Provedor</text>
+			<text x="351.602294921875" y="264.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,529) scale(1,-1)">Executa a operação</text>
+			<rect x="630" y="245" width="250" height="85" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="684.19189453125" y="294.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,589) scale(1,-1)">3. Instancia</text>
+			<text x="669.20556640625" y="264.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,529) scale(1,-1)">Confirma o estado</text>
+			<rect x="940" y="245" width="250" height="85" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="977.580078125" y="294.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,589) scale(1,-1)">4. Barramento</text>
+			<text x="987.362548828125" y="264.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,529) scale(1,-1)">Publica o evento</text>
+			<polyline points="260 287, 320 287" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="320 287, 309.8683 291.2836, 309.8683 282.7164" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<polyline points="570 287, 630 287" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="630 287, 619.8683 291.2836, 619.8683 282.7164" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<polyline points="880 287, 940 287" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="940 287, 929.8683 291.2836, 929.8683 282.7164" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="140" y="35" width="270" height="95" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="236.70458984375" y="89.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,179) scale(1,-1)">Painel</text>
+			<text x="186.862548828125" y="59.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,119) scale(1,-1)">Atualiza a situação</text>
+			<polyline points="1065 245, 1065 185, 275 185, 275 130" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="275 130, 279.2836 140.1317, 270.7164 140.1317" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="530" y="35" width="270" height="95" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="596.36279296875" y="89.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,179) scale(1,-1)">Aviso local</text>
+			<text x="574.534912109375" y="59.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,119) scale(1,-1)">Informa a mudança</text>
+			<polyline points="1065 245, 1065 185, 665 185, 665 130" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="665 130, 669.2836 140.1317, 660.7164 140.1317" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="920" y="35" width="270" height="95" rx="12" ry="12" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(93%,95%,96%); fill-rule: evenodd;"/>
+			<text x="997.947265625" y="89.5" style="font-family: ArialBold; font-size: 26px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,179) scale(1,-1)">Auditoria</text>
+			<text x="969.20556640625" y="59.5" style="font-family: Arial; font-size: 21px;fill: rgb(13%,21%,27%); stroke:none;" transform="translate(0,119) scale(1,-1)">Guarda o histórico</text>
+			<polyline points="1065 245, 1065 185, 1055 185, 1055 130" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 2.2; fill: None; fill-rule: evenodd;"/>
+			<polygon points="1055 130, 1059.284 140.1317, 1050.716 140.1317" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="351.16796875" y="202" style="font-family: Arial; font-size: 22px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,404) scale(1,-1)">Mesmo evento imutável para os três consumidores</text>
+		</g>
+	</g>
+</svg>

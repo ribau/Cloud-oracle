@@ -1,0 +1,42 @@
+CLOUD-ORACLE | Grupo 06 | Simulacao academica local
+
+1. Cadastro local: servidor-academico-06 / PROVISIONANDO
+
+2. Bloquear inicio antes de concluir o provisionamento:
+[BLOQUEADO] Operacao INICIAR nao permitida no estado PROVISIONANDO.
+
+3. Concluir provisionamento e notificar tres observadores:
+[OCI SIMULADA] CONCLUIR_PROVISIONAMENTO concluida para vm-demo-e901ff9e-3746-4101-8214-06a50049c845
+[PAINEL] servidor-academico-06: ATIVA
+[AVISO LOCAL] servidor-academico-06: PROVISIONANDO -> ATIVA
+[SUCESSO] ATIVA
+
+4. Parar a maquina:
+[OCI SIMULADA] PARAR concluida para vm-demo-e901ff9e-3746-4101-8214-06a50049c845
+[PAINEL] servidor-academico-06: PARADA
+[AVISO LOCAL] servidor-academico-06: ATIVA -> PARADA
+[SUCESSO] PARADA
+
+5. Simular falha ao iniciar; estado deve continuar PARADA:
+[FALHA] Provedor simulado indisponivel. Tente novamente.
+Estado preservado: PARADA
+
+6. Tentar novamente e encerrar:
+[OCI SIMULADA] INICIAR concluida para vm-demo-e901ff9e-3746-4101-8214-06a50049c845
+[PAINEL] servidor-academico-06: ATIVA
+[AVISO LOCAL] servidor-academico-06: PARADA -> ATIVA
+[SUCESSO] ATIVA
+[OCI SIMULADA] ENCERRAR concluida para vm-demo-e901ff9e-3746-4101-8214-06a50049c845
+[PAINEL] servidor-academico-06: ENCERRADA
+[AVISO LOCAL] servidor-academico-06: ATIVA -> ENCERRADA
+[SUCESSO] ENCERRADA
+
+7. Bloquear inicio de maquina encerrada:
+[BLOQUEADO] Operacao INICIAR nao permitida no estado ENCERRADA.
+
+8. Historico: quatro transicoes confirmadas:
+2026-12-02T18:37:36.352797400Z | evento=0a480d09-48d3-43f0-a542-105020fd0457 | instancia=vm-demo-e901ff9e-3746-4101-8214-06a50049c845 | CONCLUIR_PROVISIONAMENTO | PROVISIONANDO -> ATIVA
+2026-12-02T18:37:36.356811200Z | evento=318e5f5e-4dad-4464-8741-b1f48df811a7 | instancia=vm-demo-e901ff9e-3746-4101-8214-06a50049c845 | PARAR | ATIVA -> PARADA
+2026-12-02T18:37:36.356811200Z | evento=b3474bfb-b5e0-4053-99bc-f55f6c777a3d | instancia=vm-demo-e901ff9e-3746-4101-8214-06a50049c845 | INICIAR | PARADA -> ATIVA
+2026-12-02T18:37:36.357815Z | evento=7875e154-b9fe-4d18-ac64-1fa48367bc35 | instancia=vm-demo-e901ff9e-3746-4101-8214-06a50049c845 | ENCERRAR | ATIVA -> ENCERRADA
+Falhas de observadores: 0

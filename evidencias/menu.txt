@@ -1,0 +1,25 @@
+CLOUD-ORACLE | Grupo 06 | Simulacao academica local
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: Nome da maquina: Cadastrada: ResumoInstancia[id=vm-demo-8d2eade2-0f49-4026-be46-e931e8cc93df, nome=maquina-do-grupo-06, estado=PROVISIONANDO]
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: vm-demo-8d2eade2-0f49-4026-be46-e931e8cc93df | maquina-do-grupo-06 | PROVISIONANDO
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: Nenhuma transicao confirmada nesta sessao.
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: Nenhuma falha de observador registrada.
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: A proxima operacao VALIDA falhara antes da transicao.
+
+1 Cadastrar | 2 Listar | 3 Concluir provisionamento | 4 Iniciar
+5 Parar | 6 Encerrar | 7 Historico | 8 Simular falha | 9 Falhas de observers | 0 Sair
+Opcao: 

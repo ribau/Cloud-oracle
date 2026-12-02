@@ -1,0 +1,12 @@
+build/classes/
+build/test-classes/
+*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+__pycache__/
+*.pyc
+.tools/
+.work/

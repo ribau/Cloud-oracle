@@ -1,0 +1,25 @@
+[OK] Cadastro inicia em PROVISIONANDO
+[OK] Matriz completa: 16 combinacoes de estado e acao
+[OK] Ciclo de vida publica quatro eventos consistentes
+[OK] Operacao invalida nao chama provedor nem publica
+[OK] Falha do provedor preserva estado e permite nova tentativa
+[OK] Um observer com falha nao interrompe os demais
+[OK] Falha de observer preserva transicao ja concluida
+[OK] Inscricao duplicada entrega uma unica vez
+[OK] Observer removido deixa de receber
+[OK] Alteracao de inscricoes nao quebra distribuicao em curso
+[OK] Painel acompanha a ultima transicao
+[OK] Notificacao identifica maquina e transicao
+[OK] Historico e painel nao expõem colecoes mutaveis
+[OK] Cadastro valida nomes e identificadores
+[OK] Consulta inexistente retorna erro claro
+[OK] Maquinas mantem estados e historicos independentes
+[OK] Acao nula e rejeitada sem efeitos externos
+[OK] Provedor simulado falha somente na proxima chamada
+RESULTADO: 18 testes aprovados; 0 falhas.
+
+STDERR (avisos de falhas intencionais nos testes):
+dez. 02, 2026 3:37:35 PM br.edu.cloudoracle.observador.BarramentoEventos publicar
+ADVERTÊNCIA: Observer falhou; evento=154c1007-ff8b-4327-90e0-1bb4d27fbf7c; instancia=vm-1; consumidor=TestesCloudOracle$$Lambda$39/0x000002b1ba009ba8; motivo=java.lang.IllegalStateException: Falha intencional do teste
+dez. 02, 2026 3:37:35 PM br.edu.cloudoracle.observador.BarramentoEventos publicar
+ADVERTÊNCIA: Observer falhou; evento=85ee0409-f7ef-4c74-bf79-0792971fab3e; instancia=vm-1; consumidor=TestesCloudOracle$$Lambda$62/0x000002b1ba00a1e0; motivo=java.lang.IllegalStateException: Falha intencional do teste
